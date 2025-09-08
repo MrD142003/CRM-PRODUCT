@@ -1,0 +1,32 @@
+services:
+  product-service:
+    build:
+      context: product-service
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+    container_name: product-service
+    networks:
+      - spring-micro
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    container_name: api-gateway
+    networks:
+      - spring-micro
+  eureka-server:
+    build:
+      context: ./eureka-server
+      dockerfile: Dockerfile
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - spring-micro
+
+networks:
+  spring-micro:
+    driver: bridge
